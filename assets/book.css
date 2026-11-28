@@ -1,0 +1,189 @@
+/* ============ 基础 ============ */
+:root{--pw:300px;--ph:420px;--fit:.7}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  overflow:hidden;
+  background:radial-gradient(140% 100% at 50% 0%, #262019 0%, #15110c 55%, #0d0a07 100%);
+  font-family:var(--book-font);
+  -webkit-font-smoothing:antialiased;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+  overscroll-behavior:none;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* 数据读取期间隐藏书体，只显示启动层 */
+body.loading .stage,body.loading .hud{visibility:hidden}
+body.loading{cursor:progress}
+
+/* ============ 启动层 ============ */
+.boot{
+  position:fixed;inset:0;z-index:400;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .6s ease;
+}
+.boot.hide{opacity:0;pointer-events:none}
+.boot-box{text-align:center;color:#d8b878;max-width:82vw}
+.boot-mark{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:500;letter-spacing:.3em;text-indent:.3em;color:#e6c98a}
+.boot-msg{margin-top:16px;font-size:12px;letter-spacing:.2em;text-indent:.2em;color:rgba(222,198,146,.85)}
+.boot-err .boot-msg{color:#e7a9a0}
+.boot-retry{
+  display:none;margin:22px auto 0;padding:9px 26px;
+  border:1px solid rgba(194,160,90,.55);border-radius:999px;
+  color:#e6c98a;font-size:12px;letter-spacing:.2em;text-indent:.2em;
+}
+.boot-err .boot-retry{display:inline-block}
+.boot-bar{width:120px;height:1px;margin:18px auto 0;background:rgba(194,160,90,.25);overflow:hidden}
+.boot-bar i{display:block;width:40%;height:100%;background:#d8b878;animation:boot 1.1s ease-in-out infinite alternate}
+.boot-err .boot-bar{display:none}
+@keyframes boot{from{transform:translateX(-60%)}to{transform:translateX(260%)}}
+
+/* ============ 舞台 ============ */
+.stage{
+  position:fixed;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  touch-action:none;cursor:grab;
+}
+body.dragging .stage{cursor:grabbing}
+/* 暗角 */
+.stage::before{
+  content:'';position:absolute;inset:0;z-index:60;pointer-events:none;
+  background:radial-gradient(125% 125% at 50% 45%, transparent 52%, rgba(0,0,0,.42) 100%);
+}
+/* 暖色聚光 */
+.stage::after{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(60% 46% at 50% 36%, rgba(255,214,150,.09), transparent 70%);
+}
+
+/* ============ 书 ============ */
+.book-wrap{
+  position:relative;z-index:5;
+  width:calc(var(--pw) * 2);height:var(--ph);
+}
+.portrait .book-wrap{width:var(--pw)}
+
+/* 竖屏裁剪层：翻过去的书页从书脊处裁掉 */
+.book-clip{
+  position:absolute;inset:0;
+  animation:rise .9s cubic-bezier(.22,.7,.3,1);
+}
+.portrait .book-clip{overflow:hidden}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+
+.book{
+  position:relative;
+  width:100%;height:100%;
+  perspective:2600px;
+  transform-style:preserve-3d;
+}
+
+/* 书壳（深色皮革板） */
+.board{
+  position:absolute;z-index:0;
+  background:linear-gradient(135deg,#241d15,#17120c 60%,#221c14);
+  box-shadow:0 26px 60px rgba(0,0,0,.55), inset 0 0 0 1px rgba(190,150,80,.14);
+  border-radius:10px;
+}
+.board-l{left:-9px;top:-8px;width:calc(var(--pw) + 9px);height:calc(var(--ph) + 16px);border-radius:10px 0 0 10px}
+.board-r{left:var(--pw);top:-8px;width:calc(var(--pw) + 9px);height:calc(var(--ph) + 16px);border-radius:0 10px 10px 0}
+.portrait .board-r{left:0}
+.portrait .board-l{left:calc(var(--pw) * -1 - 9px)}
+/* 书口（纸页侧面条纹） */
+.board::after{
+  content:'';position:absolute;top:7px;bottom:7px;width:7px;
+  background:repeating-linear-gradient(90deg,#ece5d3 0 2px,#cfc6ae 2px 3.4px);
+  opacity:.9;
+}
+.board-l::after{left:-2px}
+.board-r::after{right:-2px}
+
+/* 合书/读毕状态（横屏）：封面或末页单独居中，隐藏另一侧书壳 */
+.board-l,.board-r,.gloom-l,.gloom-r{transition:opacity .55s ease}
+.book.closed .board-l,
+.book.closed .gloom-l{opacity:0}
+.book.ended .board-r,
+.book.ended .gloom-r{opacity:0}
+
+/* 竖屏终页（封底内容沉在书壳上） */
+.underface{
+  display:none;position:absolute;left:0;top:0;
+  transform:translateZ(0.15px);
+  width:var(--pw);height:var(--ph);overflow:hidden;
+  background-color:#f6f1e6;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
+    linear-gradient(180deg,var(--paper-hi),var(--paper-lo));
+  box-shadow:inset 0 0 48px rgba(96,72,38,.08);
+}
+.portrait .underface{display:block}
+
+/* 翻页时的投影（落在下方页面上的暗影），置于静态页之上、翻动页之下 */
+.gloom{position:absolute;transform:translateZ(3.6px);pointer-events:none;opacity:calc(var(--lift,0) * .3)}
+.gloom-l{left:0;width:var(--pw);height:100%;background:linear-gradient(270deg,rgba(35,24,10,.6),transparent 60%)}
+.gloom-r{left:var(--pw);width:var(--pw);height:100%;background:linear-gradient(90deg,rgba(35,24,10,.55),transparent 55%)}
+.portrait .gloom-l{left:calc(var(--pw) * -1)}
+.portrait .gloom-r{left:0}
+
+/* 书脊中缝阴影 */
+.spine{
+  position:absolute;transform:translateZ(3.6px);pointer-events:none;
+  left:calc(var(--pw) - 26px);width:52px;top:-2px;height:calc(var(--ph) + 4px);
+  background:linear-gradient(90deg,transparent,rgba(45,30,12,.16) 50%,transparent);
+}
+.portrait .spine{left:-26px}
+
+/* ============ 书页（叶） ============ */
+.leaf{
+  position:absolute;top:0;left:var(--pw);
+  width:var(--pw);height:100%;
+  transform-origin:left center;
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.portrait .leaf{left:0}
+.face.back{transform:rotateY(180deg)}
+
+/* 竖屏背面（素纸） */
+.face.verso::after{opacity:.18}
+
+/* ============ HUD ============ */
+.hud{position:fixed;inset:0;pointer-events:none;z-index:300}
+.nav{
+  pointer-events:auto;position:absolute;top:50%;transform:translateY(-50%);
+  width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(194,160,90,.4);
+  background:rgba(20,15,8,.35);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  color:#d8b878;font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  opacity:.55;transition:opacity .3s,border-color .3s,background .3s;
+}
+.nav:hover{opacity:1;border-color:rgba(212,175,100,.85);background:rgba(28,20,10,.55)}
+.nav-prev{left:14px}
+.nav-next{right:14px}
+.nav.off{opacity:.1;pointer-events:none}
+.portrait .nav{display:none}
+
+.dots{
+  pointer-events:auto;position:absolute;
+  bottom:calc(12px + env(safe-area-inset-bottom));
+  left:50%;transform:translateX(-50%);
+  display:flex;gap:5px;
+}
+.dot{position:relative;width:14px;height:16px;display:flex;align-items:center;justify-content:center}
+.dot::after{content:'';width:5px;height:5px;border-radius:50%;background:rgba(200,170,110,.28);transition:background .3s}
+.dot.on::after{background:#d3ac6d;box-shadow:0 0 6px rgba(211,172,109,.85)}
+
+.hint{
+  position:absolute;bottom:calc(40px + env(safe-area-inset-bottom));
+  left:50%;transform:translateX(-50%);
+  color:rgba(222,198,146,.92);font-size:10.5px;letter-spacing:.22em;text-indent:.22em;
+  white-space:nowrap;transition:opacity 1.2s;
+  background:rgba(16,12,8,.6);
+  border:1px solid rgba(190,150,80,.3);
+  border-radius:999px;
+  padding:7px 18px;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+body.flipped-once .hint{opacity:0}

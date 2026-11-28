@@ -1,0 +1,147 @@
+/* ============ 字体（已随站点自带，不依赖 Google Fonts） ============ */
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300;font-display:swap;src:url('fonts/cormorant-garamond-latin-300-normal.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url('fonts/cormorant-garamond-latin-400-italic.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url('fonts/cormorant-garamond-latin-500-italic.woff2') format('woff2')}
+
+/* ============ 页面配色变量（书页、封面、封底、菜品共用） ============ */
+:root{
+  --ink:#241c11;
+  --ink-soft:#6d6355;
+  --gold:#a8894d;
+  --gold-deep:#8a6d3b;
+  --paper-hi:#f9f4e9;
+  --paper-lo:#f1ead9;
+  --book-font:'Cormorant Garamond','Noto Serif SC','Songti SC','STSong','SimSun',Georgia,serif;
+}
+
+/* ============ 纸面（页脚质感的底） ============ */
+.face{
+  position:absolute;inset:0;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  overflow:hidden;
+  background-color:#f6f1e6;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
+    linear-gradient(180deg,var(--paper-hi),var(--paper-lo));
+  box-shadow:inset 0 0 48px rgba(96,72,38,.07);
+}
+.face.back{transform:rotateY(180deg)}
+.face.is-cover{box-shadow:inset 0 0 70px rgba(96,72,38,.12)}
+
+/* 装订缝阴影（静止时也有微暗，翻页时加深） */
+.face::after{
+  content:'';position:absolute;inset:0;z-index:9;pointer-events:none;
+  background:linear-gradient(90deg,rgba(66,47,22,.42),rgba(66,47,22,.1) 16%,rgba(66,47,22,0) 38%);
+  opacity:calc(0.22 + var(--sf,0));
+}
+/* 翻页掠过的光泽 */
+.face::before{
+  content:'';position:absolute;inset:0;z-index:8;pointer-events:none;
+  opacity:var(--hl,0);
+  background:linear-gradient(105deg,rgba(255,255,255,0) 30%,rgba(255,251,238,.85) 48%,rgba(255,251,238,.3) 56%,rgba(255,255,255,0) 72%);
+}
+.face.verso{display:flex;align-items:center;justify-content:center}
+.face.verso .wm{
+  font-family:'Cormorant Garamond',serif;font-weight:500;
+  font-size:64px;color:rgba(168,137,77,.16);
+}
+
+/* ============ 页面版面（固定设计稿 430×600，整体缩放） ============ */
+.pg{
+  position:absolute;left:50%;top:50%;
+  width:430px;height:600px;
+  transform:translate(-50%,-50%) scale(var(--fit,0.7));
+  padding:34px 42px 24px;
+  display:flex;flex-direction:column;
+  font-family:var(--book-font);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* 整页铺底图（封面 / 封底） */
+.fb-img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;z-index:0;opacity:0;transition:opacity .8s ease;
+}
+.fb-img.ld{opacity:1}
+.has-img .fb-img{box-shadow:inset 0 0 70px rgba(96,72,38,.14)}
+/* 铺底图上的文字保护层（独立元素，避免与封面边框的伪元素冲突） */
+.fb-veil{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(249,244,233,.93),rgba(249,244,233,.6) 38%,rgba(249,244,233,.6) 62%,rgba(249,244,233,.93));
+}
+.cv-sec{position:relative;z-index:2}
+
+/* 页眉 */
+.ph-cat{font-size:10px;letter-spacing:.34em;text-indent:.34em;text-align:center;text-transform:uppercase;font-weight:600;color:var(--gold-deep);font-family:'Cormorant Garamond',serif}
+.ph-title{text-align:center;font-size:26px;letter-spacing:.22em;text-indent:.22em;color:var(--ink);font-weight:600;margin-top:8px}
+.orn{display:flex;align-items:center;gap:12px;margin:13px 0 4px}
+.orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(168,137,77,.6))}
+.orn i:last-child{background:linear-gradient(90deg,rgba(168,137,77,.6),transparent)}
+.orn b{width:5px;height:5px;background:var(--gold-deep);transform:rotate(45deg);flex:none}
+
+/* 菜品列表（带图版：左图右文） */
+.dishes{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly}
+.dish{display:flex;gap:13px;align-items:center;padding:1px 0}
+.dish.empty{visibility:hidden}
+.dish-img{
+  flex:none;width:76px;height:58px;position:relative;
+  background:#efe8d8;
+  border:1px solid rgba(168,137,77,.55);
+  box-shadow:0 2px 6px rgba(60,44,20,.18);
+  padding:2px;
+}
+.dish-img img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  opacity:0;transition:opacity .8s ease;
+  filter:saturate(.92) contrast(1.02);
+  position:relative;z-index:2;
+}
+.dish-img img.ld{opacity:1}
+.dish-img .ph{
+  position:absolute;inset:2px;display:flex;align-items:center;justify-content:center;
+  color:rgba(168,137,77,.5);font-size:9px;letter-spacing:.2em;
+}
+.dish-img .ph i{width:7px;height:7px;border:1px solid rgba(168,137,77,.6);transform:rotate(45deg)}
+
+.d-body{flex:1;min-width:0}
+.d-head{display:flex;align-items:baseline;gap:8px}
+.d-name{font-size:16.5px;font-weight:600;color:var(--ink);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:172px}
+.d-lead{flex:1;min-width:12px;border-bottom:2px dotted rgba(154,123,66,.5);position:relative;top:-4px}
+.d-price{font-size:15px;font-weight:500;color:var(--gold-deep);white-space:nowrap;font-variant-numeric:tabular-nums}
+.d-fr{font-style:italic;font-size:11px;color:#9a7f4c;letter-spacing:.04em;margin-top:2px;font-family:'Cormorant Garamond',serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-desc{font-size:10.5px;color:var(--ink-soft);line-height:1.5;margin-top:2px;letter-spacing:.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 页脚 */
+.pf{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+.pf i{width:26px;height:1px;background:rgba(168,137,77,.4)}
+.pf b{font-weight:400;color:var(--gold-deep);font-size:12px;letter-spacing:.2em;font-family:'Cormorant Garamond',serif}
+.pf-house{text-align:center;font-size:8px;letter-spacing:.5em;text-indent:.5em;color:#b3a48c;margin-top:5px;text-transform:uppercase}
+
+/* ============ 封面 / 封底 ============ */
+.pg.cover{padding:58px 0 52px;justify-content:space-between;align-items:center;text-align:center}
+.cover::before,.closing-c::before{content:'';position:absolute;inset:15px;border:1px solid rgba(178,142,84,.75);pointer-events:none;z-index:3}
+.cover::after,.closing-c::after{content:'';position:absolute;inset:23px;border:1px solid rgba(178,142,84,.38);pointer-events:none;z-index:3}
+.cv-est{font-size:9px;letter-spacing:.4em;text-indent:.4em;color:var(--gold-deep);text-transform:uppercase}
+.cv-stars{color:#c2a05a;font-size:15px;letter-spacing:.6em;text-indent:.6em;margin-top:14px}
+.cv-name{font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:500;letter-spacing:.3em;text-indent:.3em;color:#231c11;line-height:1;margin:0}
+.cv-sub{font-size:9px;letter-spacing:.38em;text-indent:.38em;color:var(--gold-deep);margin-top:12px;text-transform:uppercase}
+.cv-rule{display:flex;align-items:center;gap:14px;width:200px;margin:16px 0 18px}
+.cv-rule i{flex:1;height:1px;background:rgba(168,137,77,.55)}
+.cv-rule b{width:5px;height:5px;background:var(--gold-deep);transform:rotate(45deg)}
+.cv-menu{font-size:26px;font-weight:600;letter-spacing:.55em;text-indent:.55em;color:var(--ink)}
+.cv-menu-cn{font-size:13px;letter-spacing:.9em;text-indent:.9em;color:var(--ink-soft);margin-top:10px}
+.cv-edition{font-size:8px;letter-spacing:.34em;text-indent:.34em;color:var(--gold-deep);margin-top:12px;text-transform:uppercase}
+.cv-season{font-size:10px;letter-spacing:.3em;text-indent:.3em;color:var(--gold-deep);margin-top:16px;font-family:'Cormorant Garamond',serif}
+.cv-bottom{font-size:9px;letter-spacing:.35em;text-indent:.35em;color:#8a7c62;text-transform:uppercase}
+
+.pg.closing{padding:56px 0 48px;justify-content:space-between;align-items:center;text-align:center}
+.cl-stars{color:#c2a05a;font-size:13px;letter-spacing:.6em;text-indent:.6em}
+.cl-merci{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:500;letter-spacing:.3em;text-indent:.3em;color:#231c11}
+.cl-cn{font-size:14px;letter-spacing:.5em;text-indent:.5em;color:var(--ink-soft);margin-top:10px}
+.cl-merci,.cl-cn{position:relative;z-index:2}
+.cl-info{font-size:11px;color:var(--ink-soft);letter-spacing:.08em;line-height:2.1;font-family:'Cormorant Garamond',serif}
+.cl-chef{font-size:9px;letter-spacing:.34em;text-indent:.34em;color:var(--gold-deep);text-transform:uppercase}
+.cl-sign{font-size:20px;font-weight:600;letter-spacing:.3em;text-indent:.3em;color:var(--ink);margin-top:8px}
+.cl-bottom{font-size:9px;letter-spacing:.4em;text-indent:.4em;color:#8a7c62;text-transform:uppercase}

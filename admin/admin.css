@@ -1,0 +1,128 @@
+/* ============ 管理后台（仅 PC） ============ */
+html,body{height:100%}
+body{
+  overflow:hidden;
+  background:#f3f0e9;
+  color:#2b251b;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:13px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea{font:inherit;color:inherit}
+.hidden{display:none !important}
+.muted{color:#857b68}
+.small{font-size:12px;color:#857b68}
+a{color:#8a6d3b}
+
+/* ---- 通用控件 ---- */
+.btn{
+  display:inline-block;padding:6px 14px;border-radius:8px;
+  border:1px solid #d6cdb8;background:#fff;color:#4a3f2c;
+  text-decoration:none;transition:background .15s,border-color .15s;
+}
+.btn:hover{background:#faf7ef;border-color:#bfae8a}
+.btn.wide{display:block;width:100%;margin-top:10px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.primary{
+  display:inline-block;padding:7px 18px;border-radius:8px;
+  background:#8a6d3b;color:#fff;font-weight:500;border:1px solid #8a6d3b;
+}
+.primary:hover{background:#7a5f31}
+.primary:disabled{opacity:.55;cursor:not-allowed}
+.danger{color:#a94438}
+input[type=text],input[type=password],textarea{
+  width:100%;padding:6px 9px;border-radius:7px;
+  border:1px solid #d6cdb8;background:#fff;outline:none;
+}
+input:focus,textarea:focus{border-color:#a8894d;box-shadow:0 0 0 3px rgba(168,137,77,.15)}
+label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:#6d6355}
+label.span2{grid-column:span 2}
+
+/* ---- 登录 ---- */
+.view{height:100%}
+#viewLogin{display:flex;align-items:center;justify-content:center}
+.login-card{width:520px;background:#fff;border:1px solid #e2dac8;border-radius:14px;padding:30px 32px;box-shadow:0 10px 30px rgba(60,44,20,.06)}
+.login-card h1{font-size:17px;font-weight:600;margin:0 0 8px}
+.login-card .row{display:flex;gap:8px;margin-top:14px}
+.login-card .row input{flex:1}
+.msg{min-height:20px;margin:8px 0 0;font-size:12px}
+.msg.err{color:#a94438}
+.msg.ok{color:#3b6d11}
+.login-card .small{margin-top:12px;line-height:1.6}
+
+/* ---- 顶部栏 ---- */
+.topbar{
+  height:52px;display:flex;align-items:center;gap:16px;padding:0 18px;
+  background:#fff;border-bottom:1px solid #e2dac8;
+}
+.brand{font-weight:600;font-size:14px}
+.meta{color:#857b68;font-size:12px}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.flag{font-size:12px;color:#a94438}
+
+/* ---- 主体布局 ---- */
+.layout{display:flex;height:calc(100% - 52px - 30px)}
+.sidebar{
+  width:250px;flex:none;overflow:auto;padding:12px;
+  background:#ebe6da;border-right:1px solid #e2dac8;
+}
+.side-title{font-size:12px;color:#857b68;letter-spacing:.1em;margin-bottom:6px}
+.page-list{list-style:none;margin:0;padding:0}
+.page-list li{display:flex;align-items:center;border-radius:8px;margin-bottom:2px}
+.page-list li.on{background:#fff;box-shadow:0 1px 3px rgba(60,44,20,.1)}
+.page-list li.blank{opacity:.6}
+.pg-sel{flex:1;min-width:0;text-align:left;padding:7px 10px;display:flex;flex-direction:column;line-height:1.35}
+.pg-label{font-weight:500;font-size:13px}
+.pg-sub{font-size:11px;color:#857b68;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-btns{display:flex;gap:2px;padding-right:6px;opacity:0;transition:opacity .15s}
+.page-list li:hover .pg-btns,.page-list li.on .pg-btns{opacity:1}
+.pg-btns button{width:22px;height:22px;border-radius:5px;color:#6d6355;font-size:12px;line-height:1}
+.pg-btns button:hover{background:#f0eadc;color:#2b251b}
+
+.editor{flex:1;overflow:auto;padding:18px 22px 60px}
+.card{background:#fff;border:1px solid #e2dac8;border-radius:12px;padding:16px 18px;margin-bottom:14px;max-width:980px}
+.card-h{font-weight:600;font-size:13px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #eee7d6}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.grid3{display:grid;grid-template-columns:1.2fr .8fr 2fr;gap:10px 12px}
+.hint{font-size:11px;color:#a39a88;margin-top:4px}
+
+/* ---- 行（菜品） ---- */
+.rowp{display:flex;gap:14px;padding:12px 0;border-bottom:1px dashed #e6dfcc}
+.rowp:last-child{border-bottom:0;padding-bottom:0}
+.rowp:first-child{padding-top:0}
+.row-no{flex:none;width:18px;color:#b3a48c;font-size:12px;padding-top:4px}
+.fields{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.fields label:last-child{margin-top:0}
+
+/* ---- 图片位 ---- */
+.thumb{
+  position:relative;flex:none;width:114px;height:88px;border-radius:8px;
+  background:#f3efe4;border:1px dashed #cbbf9f;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.thumb.big{width:172px;height:240px}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .noimg{font-size:11px;color:#a39a88}
+.thumb-btns{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:6px;padding:4px;background:rgba(30,24,14,.55);opacity:0;transition:opacity .15s}
+.thumb:hover .thumb-btns{opacity:1}
+.thumb-btns button{padding:2px 8px;border-radius:5px;background:rgba(255,255,255,.92);color:#4a3f2c;font-size:11px}
+.cover-img-row{display:flex;gap:18px;align-items:flex-start}
+.cover-img-row .tip{max-width:420px;color:#857b68;font-size:12px;line-height:1.7;padding-top:4px}
+
+/* ---- 底部状态栏 ---- */
+.logbar{height:30px;display:flex;align-items:center;padding:0 18px;background:#fff;border-top:1px solid #e2dac8;font-size:12px;color:#6d6355}
+.logbar.busy::before{content:'';width:12px;height:12px;margin-right:8px;border-radius:50%;border:2px solid #d6cdb8;border-top-color:#8a6d3b;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---- 预览弹层 ---- */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(20,15,8,.55);display:flex;align-items:center;justify-content:center}
+.modal-box{background:transparent;border-radius:12px;max-width:calc(100vw - 40px);max-height:calc(100vh - 40px);display:flex;flex-direction:column}
+.modal-head{display:flex;align-items:center;justify-content:space-between;color:#e6c98a;font-size:13px;padding:0 4px 8px}
+.modal-head button{width:28px;height:28px;border-radius:50%;color:#e6c98a;font-size:20px;line-height:1}
+.modal-head button:hover{background:rgba(255,255,255,.12)}
+.modal-body{overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pv-page{position:relative;width:430px;height:600px;--fit:1;flex:none}
+.pv-scale{transform-origin:center center}
+.pv-page .face{position:absolute;inset:0}
+.empty-note{color:#857b68;padding:20px;text-align:center}

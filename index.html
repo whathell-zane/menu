@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#17130e">
+<meta name="description" content="立体翻页电子菜单">
+<title>菜单</title>
+<link rel="stylesheet" href="assets/page.css">
+<link rel="stylesheet" href="assets/book.css">
+</head>
+<body class="loading">
+<noscript>此菜单需要启用 JavaScript 才能翻阅 / JavaScript is required.</noscript>
+
+<div class="boot" id="boot">
+  <div class="boot-box">
+    <div class="boot-mark">MENU</div>
+    <div class="boot-msg" id="bootMsg">正在翻开菜单…</div>
+    <div class="boot-bar"><i></i></div>
+    <button class="boot-retry" id="btnRetry" type="button">重新加载</button>
+  </div>
+</div>
+
+<div class="stage" id="stage">
+  <div class="book-wrap" id="bookWrap">
+    <div class="book-clip">
+      <div class="book" id="book">
+        <div class="board board-l"></div>
+        <div class="board board-r"></div>
+        <div class="underface" id="underface"></div>
+        <div class="gloom gloom-l"></div>
+        <div class="gloom gloom-r"></div>
+        <div class="spine"></div>
+        <!-- 书页由 JS 生成 -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="hud">
+  <button class="nav nav-prev" id="btnPrev" aria-label="上一页">‹</button>
+  <button class="nav nav-next" id="btnNext" aria-label="下一页">›</button>
+  <div class="dots" id="dots"></div>
+  <div class="hint">轻触书页两侧或拖拽翻阅 · TAP OR DRAG TO FLIP</div>
+</div>
+
+<script src="assets/render.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>
