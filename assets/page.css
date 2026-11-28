@@ -69,9 +69,11 @@
 /* 铺底图上的文字保护层（独立元素，避免与封面边框的伪元素冲突） */
 .fb-veil{
   position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(249,244,233,.93),rgba(249,244,233,.6) 38%,rgba(249,244,233,.6) 62%,rgba(249,244,233,.93));
+  background:linear-gradient(180deg,rgba(249,244,233,.93),rgba(249,244,233,.72) 38%,rgba(249,244,233,.72) 62%,rgba(249,244,233,.93));
 }
-.cv-sec{position:relative;z-index:2}
+/* 有底图时，所有文字都必须浮在保护层之上（否则会被保护层盖住而发虚） */
+.cv-sec,.cl-info,.cl-chef,.cl-sign,.cl-bottom,.cl-stars{position:relative;z-index:2}
+.has-img .cl-info{color:var(--ink)}
 
 /* 页眉 */
 .ph-cat{font-size:10px;letter-spacing:.34em;text-indent:.34em;text-align:center;text-transform:uppercase;font-weight:600;color:var(--gold-deep);font-family:'Cormorant Garamond',serif}
