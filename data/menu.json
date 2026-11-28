@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "updatedAt": "2026-11-28T11:14:27.000Z",
+  "updatedAt": "2026-11-28T11:43:01.783Z",
   "house": "LUMIÈRE · PARIS",
   "cover": {
-    "image": "",
+    "image": "images/20261128-194244-l3qd.jpg",
     "est": "Maison Fondée en MCMXCII",
     "stars": "★★★",
     "name": "LUMIÈRE",
@@ -25,35 +25,35 @@
           "fr": "Torchon de Foie Gras aux Figues",
           "d": "冰泉慢浸四十八小时，无花果蜜轻覆",
           "p": "€68",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3e25637b400e.jpg"
+          "img": "images/20261128-194244-yeyk.jpg"
         },
         {
           "n": "帝王蟹塔挞",
           "fr": "Tartare de Crabe Royal",
           "d": "现拆蟹肉佐鱼子酱，青苹果薄片衬底",
           "p": "€58",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ae25624ba7c6.jpg"
+          "img": "images/20261128-194244-36tj.jpg"
         },
         {
           "n": "黑松露芝士泡芙",
           "fr": "Gougère à la Truffe Noire",
           "d": "现刨佩里戈尔松露，六十度出炉",
           "p": "€38",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d2cd13b5abc1.jpg"
+          "img": "images/20261128-194245-nyyh.jpg"
         },
         {
           "n": "生蚝之雪",
           "fr": "Neige d’Huître Nº2",
           "d": "二号吉拉多覆以苹果冰沙，莳萝油一线",
           "p": "€48",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9fc22eb932ba.jpg"
+          "img": "images/20261128-194245-nnge.jpg"
         },
         {
           "n": "烟熏鳗鱼千层",
           "fr": "Mille-feuille d’Anguille Fumée",
           "d": "山葵脆片承托，焦糖柚子苦甜回甘",
           "p": "€42",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ede4de917947.jpg"
+          "img": "images/20261128-194245-ocx6.jpg"
         }
       ]
     },
@@ -109,35 +109,35 @@
           "fr": "Flan d’Œuf à la Truffe",
           "d": "康卡莱走地蛋，八十四度水浴",
           "p": "€44",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4c86cdb3eaeb.jpg"
+          "img": "images/20261128-194245-7kll.jpg"
         },
         {
           "n": "油封鹌鹑腿",
           "fr": "Caille Confit & Groseille",
           "d": "黑醋栗苦叶菜，榛子碎脆响",
           "p": "€46",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a191ad7043d3.jpg"
+          "img": "images/20261128-194245-r5zn.jpg"
         },
         {
           "n": "海鳌虾金箔挞",
           "fr": "Tartelette de Langoustine",
           "d": "细香草奶油，金箔一片初雪",
           "p": "€66",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c80e95962f7e.jpg"
+          "img": "images/20261128-194246-kop1.jpg"
         },
         {
           "n": "豌豆三重奏",
           "fr": "Pois des Bois en Trois Actes",
           "d": "豆仁、豆苗与豆花的三段层次",
           "p": "€38",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/182d155e672e.jpg"
+          "img": "images/20261128-194246-0wqx.jpg"
         },
         {
           "n": "炭烤韭葱配羊肚菌",
           "fr": "Poireau Braisé & Morilles",
           "d": "黄油慢煨，菌香浸透芯甜",
           "p": "€42",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c203c091e5c5.jpg"
+          "img": "images/20261128-194246-i6d0.jpg"
         }
       ]
     },
@@ -151,35 +151,35 @@
           "fr": "Consommé des Bois",
           "d": "十二种林间野菌澄清萃取",
           "p": "€38",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c291f90aef13.jpg"
+          "img": "images/20261128-194246-lvoc.jpg"
         },
         {
           "n": "蓝龙虾浓汤",
           "fr": "Bisque de Homard Bleu",
           "d": "壳烤香草细熬，一滴干邑收尾",
           "p": "€48",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b6525feeaac0.jpg"
+          "img": "images/20261128-194247-ndbb.jpg"
         },
         {
           "n": "松露卡布奇诺",
           "fr": "Cappuccino de Truffe",
           "d": "菌菇奶泡之顶，松露现刨成漩",
           "p": "€42",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/66d649262693.jpg"
+          "img": "images/20261128-194247-lfkh.jpg"
         },
         {
           "n": "菊芋浓汤",
           "fr": "Velouté de Topinambour",
           "d": "焦化黄油与烤榛子的暖意",
           "p": "€36",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1eacc15febd9.jpg"
+          "img": "images/20261128-194247-tpp3.jpg"
         },
         {
           "n": "冰镇韭葱汤",
           "fr": "Vichyssoise Glacée",
           "d": "细香葱油与蒲公英嫩叶",
           "p": "€32",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d9bd5e0ad288.jpg"
+          "img": "images/20261128-194247-539p.jpg"
         }
       ]
     },
@@ -193,35 +193,35 @@
           "fr": "Coquilles Saint-Jacques",
           "d": "诺曼底带子，褐虾黄油泡沫",
           "p": "€58",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ca35ce244f58.jpg"
+          "img": "images/20261128-194247-8j9a.jpg"
         },
         {
           "n": "海胆荞麦薄饼",
           "fr": "Uni & Blini",
           "d": "马粪海胆堆叠，山葵奶油一线",
           "p": "€88",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1a9c7d0f3347.jpg"
+          "img": "images/20261128-194248-ffmb.jpg"
         },
         {
           "n": "炙烤章鱼足",
           "fr": "Poulpe Grillé",
           "d": "三小时慢炖，红椒蒜泥相衬",
           "p": "€48",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ee1e1160578a.png"
+          "img": "images/20261128-194248-n7f1.jpg"
         },
         {
           "n": "香草炙多宝鱼",
           "fr": "Turbot Rôti aux Herbes",
           "d": "整鱼黄油炙，柠檬海绵承底",
           "p": "€98",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7fecbad64f38.jpg"
+          "img": "images/20261128-194248-v86o.jpg"
         },
         {
           "n": "鱼子酱薄饼",
           "fr": "Blini au Caviar",
           "d": "阿穆尔鱼子酱，酸奶油与红葱",
           "p": "€118",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a0a9d4d5b5f3.jpg"
+          "img": "images/20261128-194248-dnom.jpg"
         }
       ]
     },
@@ -235,35 +235,35 @@
           "fr": "Homard Bleu, Beurre Blanc",
           "d": "半只布列塔尼蓝龙虾，夏布利汁",
           "p": "€128",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/58dad0335d71.jpg"
+          "img": "images/20261128-194248-cycz.jpg"
         },
         {
           "n": "多尔鳎鱼佐香槟",
           "fr": "Sole Meunière & Champagne",
           "d": "整尾香槟淋汁，棕黄油柠檬",
           "p": "€158",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/49f0e320b40a.jpg"
+          "img": "images/20261128-194249-utz2.jpg"
         },
         {
           "n": "海鲂藏红花",
           "fr": "Saint-Pierre, Safran",
           "d": "酥脆鱼皮，贝类藏红花酱汁",
           "p": "€98",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/df3b7d41c2ea.jpg"
+          "img": "images/20261128-194249-tpi9.jpg"
         },
         {
           "n": "炭火鲈鱼柳",
           "fr": "Bar de Ligne au Charbon",
           "d": "炭香透肉，鼠尾草黄油轻融",
           "p": "€88",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d16516c0b584.jpg"
+          "img": "images/20261128-194249-fn27.jpg"
         },
         {
           "n": "墨鱼汁烩饭",
           "fr": "Risotto Nero & Seiche",
           "d": "墨鱼汁染黑，柠檬皮屑提亮",
           "p": "€68",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ae0ba7eaa9cf.jpg"
+          "img": "images/20261128-194249-0odc.jpg"
         }
       ]
     },
@@ -277,35 +277,35 @@
           "fr": "Filet de Wagyu A5",
           "d": "松露汁与波特酒酱的大理石纹",
           "p": "€288",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/87233b755356.jpg"
+          "img": "images/20261128-194250-qeo8.jpg"
         },
         {
           "n": "二十四月熟成牛排",
           "fr": "Côte de Bœuf, 24 Mois",
           "d": "干式熟成，焦壳之下是柔嫩",
           "p": "€188",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/dd9ae3f9615a.jpg"
+          "img": "images/20261128-194250-mj9j.jpg"
         },
         {
           "n": "香烤春羊排",
           "fr": "Carré d’Agneau",
           "d": "迷迭香脆壳，薄荷汁轻点",
           "p": "€128",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a0cd41dafb1c.jpg"
+          "img": "images/20261128-194250-wmde.jpg"
         },
         {
           "n": "布雷斯蓝脚鸡",
           "fr": "Poulet de Bresse",
           "d": "蒜香奶油，鸡汁慕斯同盘",
           "p": "€98",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/31c270213971.jpg"
+          "img": "images/20261128-194250-w957.jpg"
         },
         {
           "n": "乳鸽二吃",
           "fr": "Pigeon en Deux Services",
           "d": "胸嫩煎，腿酥卷佐野菌",
           "p": "€108",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2ad9b22b99b6.jpg"
+          "img": "images/20261128-194250-514k.jpg"
         }
       ]
     },
@@ -319,41 +319,41 @@
           "fr": "Magret, Orange Sanguine",
           "d": "低温三重熟成，血橙汁微苦",
           "p": "€98",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f9f36184a1c9.jpg"
+          "img": "images/20261128-194251-qjrh.jpg"
         },
         {
           "n": "鹿里脊杜松",
           "fr": "Selle de Chevreuil & Genièvre",
           "d": "杜松子酱，红加仑一粒点睛",
           "p": "€118",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b55fa2ac461d.jpg"
+          "img": "images/20261128-194251-njno.jpg"
         },
         {
           "n": "皇家野兔",
           "fr": "Lièvre à la Royale",
           "d": "传说功夫菜，血酱与黑巧克力",
           "p": "€138",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3c99841c5809.jpg"
+          "img": "images/20261128-194251-ef4c.jpg"
         },
         {
           "n": "松露珍珠鸡",
           "fr": "Pintade Truffée",
           "d": "黑松露填馅，鸡油脆皮",
           "p": "€88",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b52c3dd75b33.jpg"
+          "img": "images/20261128-194251-nj2d.jpg"
         },
         {
           "n": "烤酿鹌鹑",
           "fr": "Caille Fermière Farcie",
           "d": "野米菌菇填馅，马德拉酱",
           "p": "€78",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0621102f9842.jpg"
+          "img": "images/20261128-194251-6978.jpg"
         }
       ]
     }
   ],
   "closing": {
-    "image": "",
+    "image": "images/20261128-194252-1o3u.jpg",
     "stars": "★★★",
     "merci": "MERCI",
     "cn": "感谢您的光临",
