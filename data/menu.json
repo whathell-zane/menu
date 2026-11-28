@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-11-28T09:29:18.307Z",
+  "updatedAt": "2026-11-28T11:14:27.000Z",
   "house": "LUMIÈRE · PARIS",
   "cover": {
     "image": "",
@@ -59,43 +59,43 @@
     },
     {
       "id": "p2",
-      "cat": "ENTRÉES · I",
-      "title": "晨之序曲",
+      "cat": "CHINE · TROIS ÉTOILES",
+      "title": "中国三星名馔",
       "rows": [
         {
-          "n": "五月白芦笋",
-          "fr": "Asperge Blanche de Mai",
-          "d": "温泉蛋荷兰酱，嫩芯恰是三分脆",
-          "p": "€52",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a78eea1edbaf.jpg"
+          "n": "三葱爆龙虾",
+          "fr": "Tang Court 唐阁 · 香港尖沙咀",
+          "d": "紫洋葱青葱干葱，猛火爆炒本地龙虾",
+          "p": "HK$1,360",
+          "img": "images/cn3-01-lobster.jpg"
         },
         {
-          "n": "小螯虾沙拉",
-          "fr": "Écrevisses du Jutland",
-          "d": "甜豌豆与薄荷馥郁，柠檬草油轻裹",
-          "p": "€56",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/52d0b77fad80.jpg"
+          "n": "酿焗鲜蟹盖",
+          "fr": "Tang Court 唐阁 · 香港尖沙咀",
+          "d": "阿拉斯加蟹肉酿回蟹盖，炸至金黄",
+          "p": "HK$360",
+          "img": "images/cn3-02-crabshell.jpg"
         },
         {
-          "n": "祖传番茄冷汤",
-          "fr": "Gazpacho de Tomate Ancienne",
-          "d": "托斯卡纳祖传番茄，罗勒籽点缀",
-          "p": "€36",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ceef6b10971e.jpg"
+          "n": "富临鲍鱼扣鹅掌",
+          "fr": "Forum Restaurant 富临饭店 · 香港",
+          "d": "日本吉品干鲍砂锅慢炆，溏心软糯",
+          "p": "HK$1,588",
+          "img": "images/cn3-03-abalone.jpg"
         },
         {
-          "n": "香煎鹅肝配大黄",
-          "fr": "Foie Gras Poêlé & Rhubarbe",
-          "d": "索甸贵腐酒汁，酸甜恰好解腻",
-          "p": "€78",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a0a4c03a32ce.jpg"
+          "n": "沙蒜烧豆面",
+          "fr": "Xin Rong Ji 新荣记 · 北京新源南路",
+          "d": "台州经典，海葵鲜汁浸透手工豆面",
+          "p": "¥138–158",
+          "img": "images/cn3-04-noodles.jpg"
         },
         {
-          "n": "龙虾牛油果塔",
-          "fr": "Tourte de Homard & Avocat",
-          "d": "薄荷油封龙虾，青柠鱼子轻爆",
-          "p": "€64",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0f30be8e5614.jpg"
+          "n": "炭烤大响螺",
+          "fr": "Chao Shang Chao 潮上潮 · 北京朝阳",
+          "d": "野生响螺炭火慢烤一小时半",
+          "p": "时价",
+          "img": "images/cn3-05-conch.jpg"
         }
       ]
     },
@@ -348,90 +348,6 @@
           "d": "野米菌菇填馅，马德拉酱",
           "p": "€78",
           "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0621102f9842.jpg"
-        }
-      ]
-    },
-    {
-      "id": "p9",
-      "cat": "LE JARDIN",
-      "title": "蔬菜花园",
-      "rows": [
-        {
-          "n": "炉烤蔬菜拼盘",
-          "fr": "Légumes au Feu de Bois",
-          "d": "根茎与叶菜，烟熏黄油之雨",
-          "p": "€68",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/58c21f41b15b.jpg"
-        },
-        {
-          "n": "甜菜三重奏",
-          "fr": "Betterave en Trois Temps",
-          "d": "烤、渍、冻三态，山羊奶酪雪",
-          "p": "€46",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5caf80b6c78e.jpg"
-        },
-        {
-          "n": "黑松露烩饭",
-          "fr": "Risotto à la Truffe Noire",
-          "d": "卡纳罗利米，帕玛森之幕",
-          "p": "€88",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ca1fa2bce80d.jpg"
-        },
-        {
-          "n": "牛肝菌炖芹根",
-          "fr": "Céleri-Rave & Cèpes",
-          "d": "黑蒜与栗子蜂蜜的深秋",
-          "p": "€52",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f38159c576c6.jpg"
-        },
-        {
-          "n": "雨后田园沙拉",
-          "fr": "Salade après la Pluie",
-          "d": "二十四种嫩叶，榛子油醋",
-          "p": "€42",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6c04f13f37e2.jpg"
-        }
-      ]
-    },
-    {
-      "id": "p10",
-      "cat": "LES DESSERTS",
-      "title": "甜品终章",
-      "rows": [
-        {
-          "n": "橙花舒芙蕾",
-          "fr": "Soufflé à la Fleur d’Oranger",
-          "d": "现点现烤，静候八分钟",
-          "p": "€42",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b4bfad8264c2.jpg"
-        },
-        {
-          "n": "镜面黑巧球",
-          "fr": "Sphère Chocolat Noir",
-          "d": "热杏汁浇淋即融，百香果心藏",
-          "p": "€38",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9bd96ae9b83e.jpg"
-        },
-        {
-          "n": "苹果反烤塔",
-          "fr": "Tarte Fine aux Pommes",
-          "d": "千层酥薄如纸，焦糖苹果扇",
-          "p": "€36",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/96acaa2c5ddc.jpg"
-        },
-        {
-          "n": "香草蜂蜜千层",
-          "fr": "Mille-feuille, Vanille & Miel",
-          "d": "薰衣草蜂蜜，糖片脆响",
-          "p": "€38",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/342dae296da6.jpg"
-        },
-        {
-          "n": "四小点终曲",
-          "fr": "Mignardises",
-          "d": "厨房心意：马卡龙·甘纳许·软糖",
-          "p": "€28",
-          "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5387b4e7a686.jpg"
         }
       ]
     }
