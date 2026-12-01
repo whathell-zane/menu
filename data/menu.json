@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-11-28T13:04:56.940Z",
+  "updatedAt": "2026-12-01T11:47:51.840Z",
   "house": "LUMIÈRE · PARIS",
   "cover": {
     "image": "images/20261128-194244-l3qd.jpg",
@@ -59,22 +59,22 @@
     },
     {
       "id": "p2",
-      "cat": "CHINE · TROIS ÉTOILES",
-      "title": "中国三星名馔",
+      "cat": "The Elegant Assembly of ",
+      "title": "蒸之雅集",
       "rows": [
         {
-          "n": "三葱爆龙虾",
-          "fr": "Tang Court 唐阁 · 香港尖沙咀",
-          "d": "紫洋葱青葱干葱，猛火爆炒本地龙虾",
-          "p": "HK$1,360",
-          "img": "images/cn3-01-lobster.jpg"
+          "n": "冬菇碎蒸梅花肉饼",
+          "fr": "Steamed Pork Collar & Shiitake Patty",
+          "d": "手剁梅花肉饼缀花菇细粒，旺火清蒸，肉嫩菇香",
+          "p": "¥98",
+          "img": "images/20261201-194539-bzm2.jpg"
         },
         {
-          "n": "酿焗鲜蟹盖",
-          "fr": "Tang Court 唐阁 · 香港尖沙咀",
-          "d": "阿拉斯加蟹肉酿回蟹盖，炸至金黄",
-          "p": "HK$360",
-          "img": "images/cn3-02-crabshell.jpg"
+          "n": "豉汁蒸排骨",
+          "fr": "Steamed Pork Ribs & Black Bean",
+          "d": "豆豉蒸精选肋排，豉香脱骨",
+          "p": "¥128",
+          "img": "images/20261201-194546-1m9q.jpg"
         },
         {
           "n": "富临鲍鱼扣鹅掌",
