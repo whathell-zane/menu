@@ -301,6 +301,7 @@
           field('外文名', 'rows.' + k + '.fr', r.fr, { max: 40 }) +
           '</div>' +
           field('描述', 'rows.' + k + '.d', r.d, { max: 24, hint: '过长会显示不全' }) +
+           '<label>烹饪步骤（纯文字，每行一步，空行分段）<textarea data-bind="rows.' + k + '.steps" rows="6" placeholder="【食材】&#10;主料……&#10;&#10;1. 第一步……&#10;2. 第二步……">' + R.esc(r.steps || '') + '</textarea></label>' +
           '</div></div>';
       });
       h += '<p class="hint">整行留空的行在菜单上不显示，但会保留占位，其他行的位置不变。</p></div>';
