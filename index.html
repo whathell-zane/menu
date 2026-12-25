@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LUMIÈRE · 立体动感菜单</title>
 <meta name="description" content="LUMIÈRE 品鉴菜单 — 一章五道快速选菜，点击查看单菜大图，八章四十道菜">
+<!-- PWA：可安装为 App（安卓 Chrome「安装应用」/ iOS Safari「添加到主屏幕」），独立窗口无地址栏 -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0908">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LUMIÈRE">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- 字体异步加载：不阻塞首屏，先用系统衬线（Songti 等）渲染，字体到达后自动替换 -->
@@ -78,6 +87,11 @@ nav.chapters button.active{background:linear-gradient(120deg,var(--accent-deep),
 .progress{font-family:var(--display);font-size:12px;color:var(--muted);white-space:nowrap;letter-spacing:.12em;text-align:right}
 .progress b{color:var(--gold2);font-size:17px}
 .progress small{display:block;font-family:var(--cn);font-size:9px;letter-spacing:.34em;color:var(--faint);margin-top:2px}
+.install-btn{flex:none;min-height:38px;padding:6px 14px;border-radius:999px;
+  border:1px solid var(--accent);color:#1a1206;font-size:13px;font-weight:700;letter-spacing:.08em;
+  background:linear-gradient(120deg,var(--gold),var(--gold2));
+  box-shadow:0 4px 16px rgba(216,180,90,.35);transition:transform .25s,box-shadow .25s;white-space:nowrap}
+.install-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(216,180,90,.5)}
 .pbar{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:rgba(216,180,90,.14)}
 .pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));
   transition:width .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 10px rgba(240,212,138,.8)}
@@ -503,6 +517,7 @@ main{position:relative;z-index:3;flex:1;min-height:0;display:flex;flex-direction
     <div class="brand">LUMIÈRE<small>品 鉴 菜 单</small></div>
     <nav class="chapters" id="chapterNav" aria-label="章节导航"></nav>
     <div class="progress" aria-label="当前章节进度"><b id="progNow">I</b><span id="progTotal"> / VIII</span><small id="progLabel">第 一 章</small></div>
+    <button class="install-btn" id="installBtn" type="button" hidden>安装 App</button>
   </div>
   <div class="pbar" aria-hidden="true"><i id="pbarFill"></i></div>
 </header>
@@ -1630,6 +1645,39 @@ function refreshTexts(){
     if(!document.hidden)expedite();
   });
   tryFetch();
+})();
+</script>
+<script>
+/* PWA：注册 service worker（只缓存页面外壳，菜品数据与图片仍实时加载）；
+   浏览器判定可安装时，在顶栏显示「安装 App」按钮，点按弹出系统安装确认。 */
+(function(){
+  if('serviceWorker' in navigator && location.protocol==='https:'){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+  var btn=document.getElementById('installBtn');
+  var deferred=null;
+  var standalone=window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();
+    deferred=e;
+    if(btn && !standalone) btn.hidden=false;
+  });
+  if(btn){
+    btn.addEventListener('click',function(){
+      if(!deferred) return;
+      deferred.prompt();
+      deferred.userChoice.then(function(){
+        deferred=null;
+        btn.hidden=true;
+      });
+    });
+  }
+  window.addEventListener('appinstalled',function(){
+    deferred=null;
+    if(btn) btn.hidden=true;
+  });
 })();
 </script>
 </body>
